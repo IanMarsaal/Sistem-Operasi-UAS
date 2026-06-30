@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Container 1: Web Server Apache + PHP
+  web-service:
+    build: ./web
+    container_name: php_native
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./app:/var/www/html
+    depends_on:
+      - database
+
+  # Container 2: Database MySQL
+  database:
+    image: mysql:8.0
+    container_name: db_tugasku
+    restart: unless-stopped
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: tugasku_db_so
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_USER: tugasku_so
+      MYSQL_PASSWORD: tugasku_231
+    volumes:
+      - db_data:/var/lib/mysql
+      
+volumes:
+  db_data:
+
+
+  

@@ -1,24 +1,21 @@
 <?php
 session_start();
-include 'koneksi.php'; // Hubungkan dengan koneksi database
+include 'koneksi.php';
 
-// Proteksi halaman: jika belum login, tendang kembali ke login.php
 if (!isset($_SESSION['is_login']) || $_SESSION['is_login'] !== true) {
     header("Location: login.php?pesan=belum_login");
     exit();
 }
 
 $user_id = $_SESSION['user_id'];
-
-// PERBAIKAN: Ambil preferensi pengaturan notifikasi ter-update langsung dari database users
 $query_user_config = mysqli_query($koneksi, "SELECT * FROM users WHERE id = '$user_id'");
 $user_config = mysqli_fetch_assoc($query_user_config);
 
-// 1. Mengambil nama depan saja untuk sapaan hangat (Good morning, ian)
+
 $fullname = $_SESSION['fullname'];
 $firstname = explode(' ', trim($fullname))[0];
 
-// 2. QUERY HITUNG TASK OVERVIEW (Dinamis dari Database)
+// 2. QUERY HITUNG TASK OVERVIEW
 $query_done = mysqli_query($koneksi, "SELECT COUNT(*) as total FROM tasks WHERE user_id = '$user_id' AND status = 'Completed'");
 $data_done = mysqli_fetch_assoc($query_done);
 $total_done = $data_done['total'];
@@ -27,18 +24,16 @@ $query_remaining = mysqli_query($koneksi, "SELECT COUNT(*) as total FROM tasks W
 $data_remaining = mysqli_fetch_assoc($query_remaining);
 $total_remaining = $data_remaining['total'];
 
-// LOGIKA TAMBAHAN INDIKATOR: Hitung tingkat penyelesaian tugas mahasiswa secara otomatis
+// LOGIKA TAMBAHAN INDIKATOR
 $total_tugas_kalkulasi = $total_done + $total_remaining;
 $persentase_rate = ($total_tugas_kalkulasi > 0) ? round(($total_done / $total_tugas_kalkulasi) * 100) : 0;
 
-// 3. QUERY AMBIL TUGAS MENDESAK (Urgent Tasks - Urut berdasarkan deadline terdekat)
+// 3. QUERY AMBIL TUGAS MENDESAK
 $query_urgent = mysqli_query($koneksi, "SELECT * FROM tasks WHERE user_id = '$user_id' AND status = 'Pending' ORDER BY deadline ASC LIMIT 2");
 
-// Ambil data satu tugas paling mendesak teratas khusus untuk isi lampiran notifikasi jika diaktifkan
 $query_top_urgent = mysqli_query($koneksi, "SELECT * FROM tasks WHERE user_id = '$user_id' AND status = 'Pending' ORDER BY deadline ASC LIMIT 1");
 $top_task = mysqli_fetch_assoc($query_top_urgent);
 
-// Skrip Tanggal Otomatis Bahasa Indonesia untuk Header Greeting
 function tanggal_indonesia() {
     $hari = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
     $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -49,7 +44,6 @@ function tanggal_indonesia() {
     return $hari[$num_hari] . ', ' . date('j') . ' ' . $bulan[$num_bulan] . ' ' . date('Y');
 }
 
-// 4. LOGIKA BARU: GENERATOR KALENDER 5 HARI OTOMATIS (Mulai dari Hari Ini)
 $kalender_dinamis = [];
 $singkatan_hari = [
     'Sun' => 'Min', 'Mon' => 'Sen', 'Tue' => 'Sel', 'Wed' => 'Rab',
@@ -57,7 +51,6 @@ $singkatan_hari = [
 ];
 
 for ($i = 0; $i < 5; $i++) {
-    // Tambah hari secara bertahap mulai dari +0 hari (hari ini), +1 hari (besok), dst.
     $timestamp_target = strtotime("+$i days");
     
     $kalender_dinamis[] = [
@@ -69,11 +62,11 @@ for ($i = 0; $i < 5; $i++) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tugasku - Dashboard</title>
+    <title>Tugasku - Beranda</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -150,33 +143,28 @@ for ($i = 0; $i < 5; $i++) {
 </head>
 <body>
 
-    <!-- SIDEBAR -->
     <div class="sidebar">
         <div>
             <div class="sidebar-brand">Tugasku</div>
             <nav class="nav flex-column">
-                <a class="nav-link active" href="dashboard.php"><i class="bi bi-house-door"></i> Home</a>
-                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tasks</a>
-                <a class="nav-link" href="jadwal.php"><i class="bi bi-calendar3"></i> Schedule</a>
-                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Activity</a>
-                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profile</a>
+                <a class="nav-link active " href="dashboard.php"><i class="bi bi-house-door"></i> Beranda</a>
+                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tugas</a>
+                <a class="nav-link" href="jadwal.php"><i class="bi bi-calendar3"></i> Jadwal</a>
+                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Aktivitas</a>
+                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profil</a>
             </nav>
         </div>
-        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
+        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Keluar</a>
     </div>
 
-    <!-- MAIN CONTENT AREA -->
     <div class="main-content">
         <div class="dashboard-panel">
-            
-            <!-- ROW 1: HEADER GREETING -->
             <div class="d-flex justify-content-between align-items-start mb-5">
                 <div>
-                    <h2 class="greeting-title mb-1">Good morning, <?= htmlspecialchars(strtolower($firstname)); ?></h2>
+                    <h2 class="greeting-title mb-1">Selamat Datang, <?= htmlspecialchars(strtolower($firstname)); ?></h2>
                     <p class="meta-text fw-medium"><i class="bi bi-calendar3 text-secondary" style="font-size:12px;"></i> <?= tanggal_indonesia(); ?> • <?= date('H:i'); ?></p>
-                    <p class="meta-text text-muted mt-1" style="font-size: 11px;">Login location time: Asia/Makassar</p>
+                    <p class="meta-text text-muted mt-1" style="font-size: 11px;">Waktu lokasi login: Asia/Makassar</p>
                 </div>
-                <!-- PERBAIKAN: Fungsi klik ditambahkan pada elemen bel untuk memicu modal interaktif -->
                 <div class="notification-bell" onclick="bukaModalReminderManual()">
                     <i class="bi bi-bell"></i>
                     <?php if ($total_remaining > 0): ?>
@@ -185,22 +173,21 @@ for ($i = 0; $i < 5; $i++) {
                 </div>
             </div>
 
-            <!-- ROW 2: TASK OVERVIEW (DENGAN PENAMBAHAN COMPLETION PROGRESS BAR RATE) -->
             <div class="mb-5">
-                <h4 class="content-section-title"><i class="bi bi-grid-1x2 text-secondary" style="font-size:14px;"></i> Task Overview</h4>
+                <h4 class="content-section-title"><i class="bi bi-grid-1x2 text-secondary" style="font-size:14px;"></i> Ringkasan Tugas</h4>
                 <div class="section-box">
                     <div class="mb-3 d-flex align-items-center gap-2">
                         <span class="overview-number" style="color: #4fa3a5;"><?= $total_done; ?></span>
-                        <span class="overview-text">Done</span>
+                        <span class="overview-text">Selesai</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <span class="overview-number"><?= $total_remaining; ?></span>
-                        <span class="overview-text">Remaining</span>
+                        <span class="overview-text">Tersisa</span>
                     </div>
                     
-                    <!-- INDIKATOR PREMIUM BARU: Progress Bar Beranimasi Mengikuti Hitungan Logika Database -->
+                    
                     <div class="progress-rate-container">
-                        <span class="text-muted fw-semibold" style="font-size: 12.5px;">Completion Rate</span>
+                        <span class="text-muted fw-semibold" style="font-size: 12.5px;">Tingkat Penyelesaian</span>
                         <div class="bar-track-base">
                             <div class="bar-fill-dynamic" style="width: <?= $persentase_rate; ?>%"></div>
                         </div>
@@ -209,21 +196,20 @@ for ($i = 0; $i < 5; $i++) {
                 </div>
             </div>
 
-            <!-- ROW 3: URGENT TASKS (DENGAN PENAMBAHAN EMERGENCY PULSE LIGHT) -->
             <div class="mb-5">
-                <h4 class="content-section-title"><i class="bi bi-lightning-charge text-danger" style="font-size:14px;"></i> Urgent Tasks & Reminders</h4>
+                <h4 class="content-section-title"><i class="bi bi-lightning-charge text-danger" style="font-size:14px;"></i> Tugas Mendesak & Pengingat</h4>
                 <div class="section-box text-center py-3">
                     <?php if (mysqli_num_rows($query_urgent) == 0): ?>
-                        <p class="text-muted m-0 py-2" style="font-size: 14px; font-weight: 400;"><i class="bi bi-shield-check text-success me-2"></i>No urgent tasks at the moment</p>
+                        <p class="text-muted m-0 py-2" style="font-size: 14px; font-weight: 400;"><i class="bi bi-shield-check text-success me-2"></i>Tidak ada tugas mendesak saat ini</p>
                     <?php else: ?>
                         <?php while($urgent = mysqli_fetch_assoc($query_urgent)): ?>
                             <div class="urgent-item d-flex justify-content-between align-items-center">
                                 <div>
                                     <h6 class="fw-bold text-dark mb-1" style="font-size: 14px;">
-                                        <!-- INDIKATOR PREMIUM BARU: Detak Lampu Cahaya Merah Sifat Darurat -->
+                                        
                                         <span class="emergency-pulse-glow"></span><?= htmlspecialchars($urgent['title']); ?>
                                     </h6>
-                                    <span class="text-muted" style="font-size: 12px;"><i class="bi bi-clock me-1" style="font-size:11px;"></i> Deadline: <?= date('d M Y, H:i', strtotime($urgent['deadline'])); ?></span>
+                                    <span class="text-muted" style="font-size: 12px;"><i class="bi bi-clock me-1" style="font-size:11px;"></i> Batas Waktu: <?= date('d M Y, H:i', strtotime($urgent['deadline'])); ?></span>
                                 </div>
                                 <span class="badge bg-light text-dark border" style="font-size: 11px; padding: 6px 10px; border-radius:8px; font-weight:500;"><?= $urgent['category']; ?></span>
                             </div>
@@ -232,12 +218,10 @@ for ($i = 0; $i < 5; $i++) {
                 </div>
             </div>
 
-            <!-- ROW 4: LOGIN DAY SCHEDULE (SUDAH OTOMATIS DAN REAL-TIME) -->
             <div>
-                <h4 class="content-section-title"><i class="bi bi-calendar-week text-secondary" style="font-size:14px;"></i> Login Day Schedule</h4>
+                <h4 class="content-section-title"><i class="bi bi-calendar-week text-secondary" style="font-size:14px;"></i> Jadwal Hari Ini</h4>
                 <div class="calendar-strip">
                     
-                    <!-- PROSES LOOPING CETAK TANGGAL DARI HARI INI SECARA OTOMATIS -->
                     <?php foreach ($kalender_dinamis as $hari): ?>
                         <a href="jadwal.php" class="calendar-card <?= $hari['is_hari_ini'] ? 'active' : ''; ?>">
                             <span class="day-name"><?= $hari['nama_hari']; ?></span>
@@ -251,20 +235,16 @@ for ($i = 0; $i < 5; $i++) {
         </div>
     </div>
 
-    <!-- KOMPONEN BARU: WIDGET MODAL POP-UP REMINDER PREMIUM (DARI CONFIG PROFIL) -->
     <div class="modal fade modal-notification" id="modalDashboardReminder" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
             <div class="modal-content p-4 text-center">
                 <div class="reminder-icon-box">
                     <i class="bi bi-bell-fill bell-active-ring"></i>
                 </div>
-                <!-- Judul Pop-up Dinamis -->
                 <h5 class="fw-bold text-dark mb-2" style="font-size: 18px;"><?= htmlspecialchars($user_config['notif_title']); ?></h5>
                 
-                <!-- Pesan Motivasi Dinamis -->
                 <p class="text-muted small mb-3 px-2" style="line-height: 1.5;"><?= htmlspecialchars($user_config['notif_message']); ?></p>
                 
-                <!-- Blok Detail Lampiran Bersyarat (Show Description & Show Deadline) -->
                 <?php if ($top_task): ?>
                     <?php if ($user_config['show_desc'] == 1 || $user_config['show_deadline'] == 1): ?>
                         <div class="p-3 text-start rounded-3 mb-4" style="background-color: rgba(79, 163, 165, 0.05); border: 1px dashed rgba(79, 163, 165, 0.25); font-size: 13px;">
@@ -291,7 +271,6 @@ for ($i = 0; $i < 5; $i++) {
         </div>
     </div>
 
-    <!-- JAVASCRIPT WORKFLOW TRIGGER LOGIC -->
     <script>
         // Objek inisialisasi Modal Bootstrap API
         let objekModalDashboard = null;

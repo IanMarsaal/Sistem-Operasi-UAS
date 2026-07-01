@@ -2,7 +2,6 @@
 session_start();
 include 'koneksi.php';
 
-// Proteksi halaman lengkap
 if (!isset($_SESSION['is_login']) || $_SESSION['is_login'] !== true) {
     header("Location: login.php");
     exit();
@@ -11,7 +10,7 @@ if (!isset($_SESSION['is_login']) || $_SESSION['is_login'] !== true) {
 $user_id = $_SESSION['user_id'];
 $action  = isset($_GET['action']) ? $_GET['action'] : '';
 
-// 1. PROSES ADD COURSE (TAMBAH JADWAL)
+// 1. (TAMBAH JADWAL)
 if ($action == 'create' && $_SERVER['REQUEST_METHOD'] == 'POST') {
     $course_name = mysqli_real_escape_string($koneksi, $_POST['course_name']);
     $day         = mysqli_real_escape_string($koneksi, $_POST['day']);
@@ -23,7 +22,7 @@ if ($action == 'create' && $_SERVER['REQUEST_METHOD'] == 'POST') {
             VALUES ('$user_id', '$course_name', '$day', '$time', '$lecturer', '$room')";
     
     if (mysqli_query($koneksi, $sql)) {
-        // Log dicatat tepat sebelum redirect sukses
+
         catat_aktivitas($koneksi, $user_id, 'Tambah Jadwal', "Menambahkan kelas baru ke kalender: $course_name", 'bi-calendar-plus', 'info');
         header("Location: jadwal.php?pesan=tambah_sukses");
         exit();

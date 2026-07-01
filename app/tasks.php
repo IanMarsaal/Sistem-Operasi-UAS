@@ -37,11 +37,11 @@ $result = mysqli_query($koneksi, $query_sql);
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tugasku - My Tasks</title>
+    <title>Tugasku - Tugas Saya</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -120,49 +120,83 @@ $result = mysqli_query($koneksi, $query_sql);
         <div>
             <div class="sidebar-brand">Tugasku</div>
             <nav class="nav flex-column">
-                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Home</a>
-                <a class="nav-link active" href="tasks.php"><i class="bi bi-check2-square"></i> Tasks</a>
-                <a class="nav-link" href="jadwal.php"><i class="bi bi-calendar3"></i> Schedule</a>
-                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Activity</a>
-                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profile</a>
+                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Beranda</a>
+                <a class="nav-link active" href="tasks.php"><i class="bi bi-check2-square"></i> Tugas</a>
+                <a class="nav-link" href="jadwal.php"><i class="bi bi-calendar3"></i> Jadwal</a>
+                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Aktivitas</a>
+                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profil</a>
             </nav>
         </div>
-        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
+        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Keluar</a>
     </div>
 
     <div class="main-content">
         <div class="dashboard-panel">
             
-            <h2 class="fw-bold text-dark mb-4" style="font-size: 26px; letter-spacing: -0.5px;">My Tasks</h2>
+            <h2 class="fw-bold text-dark mb-4" style="font-size: 26px; letter-spacing: -0.5px;">Tugas Saya</h2>
             
             <form action="tasks.php" method="GET" id="filterForm">
                 <div class="row g-3 mb-4">
                     <div class="col-md-12">
                         <div class="search-container">
                             <i class="bi bi-search search-icon"></i>
-                            <input type="text" name="search" class="form-control search-input" placeholder="Search your tasks..." value="<?= htmlspecialchars($search); ?>" onchange="document.getElementById('filterForm').submit()">
+    <div class="modal fade modal-notification" id="modalProfileSuccessNotification" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
+            <div class="modal-content p-4 text-center">
+                <div class="center-icon-box"><i class="bi bi-check-circle-fill pop-bounce"></i></div>
+                <h5 class="fw-bold text-dark mb-2" id="profileNotifTitle" style="font-size: 18px;">Berhasil</h5>
+                <p class="text-muted small mb-4" id="profileNotifDesc">Perubahan data akun berhasil diperbarui.</p>
+                <button type="button" class="btn py-2.5 w-100 fw-semibold text-white rounded-3" style="background-color: #28a745; font-size: 14px; border: none;" data-bs-dismiss="modal">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const URLParams = new URLSearchParams(window.location.search);
+            if (URLParams.has('pesan')) {
+                const pesan = URLParams.get('pesan');
+                const titleNode = document.getElementById('profileNotifTitle');
+                const descNode = document.getElementById('profileNotifDesc');
+                
+                if (pesan === 'profile_sukses') {
+                    titleNode.innerText = "Foto Diperbarui! ✨";
+                    descNode.innerText = "Foto avatar profil ter-update kamu sukses disimpan ke dalam database sistem.";
+                    new bootstrap.Modal(document.getElementById('modalProfileSuccessNotification')).show();
+                } else if (pesan === 'notif_sukses') {
+                    titleNode.innerText = "Setelan Disimpan! ⏰";
+                    descNode.innerText = "Konfigurasi teks dan sakelar pemicu notifikasi kustom berhasil diamankan.";
+                    new bootstrap.Modal(document.getElementById('modalProfileSuccessNotification')).show();
+                }
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+                            <input type="text" name="search" class="form-control search-input" placeholder="Cari tugas Anda..." value="<?= htmlspecialchars($search); ?>" onchange="document.getElementById('filterForm').submit()">
                         </div>
                     </div>
                     <div class="col-md-12 d-flex gap-2 flex-wrap">
                         <select name="category" class="form-select filter-select" onchange="document.getElementById('filterForm').submit()">
-                            <option <?= $category == 'All Categories' ? 'selected' : ''; ?>>All Categories</option>
-                            <option <?= $category == 'Academic' ? 'selected' : ''; ?>>Academic</option>
-                            <option <?= $category == 'Design' ? 'selected' : ''; ?>>Design</option>
-                            <option <?= $category == 'Study' ? 'selected' : ''; ?>>Study</option>
-                            <option <?= $category == 'Meeting' ? 'selected' : ''; ?>>Meeting</option>
+                            <option value="All Categories" <?= $category == 'All Categories' ? 'selected' : ''; ?>>Semua Kategori</option>
+                            <option value="Academic" <?= $category == 'Academic' ? 'selected' : ''; ?>>Akademik</option>
+                            <option value="Design" <?= $category == 'Design' ? 'selected' : ''; ?>>Desain</option>
+                            <option value="Study" <?= $category == 'Study' ? 'selected' : ''; ?>>Belajar</option>
+                            <option value="Meeting" <?= $category == 'Meeting' ? 'selected' : ''; ?>>Rapat</option>
                         </select>
 
                         <select name="priority" class="form-select filter-select" onchange="document.getElementById('filterForm').submit()">
-                            <option <?= $priority == 'All Priorities' ? 'selected' : ''; ?>>All Priorities</option>
-                            <option <?= $priority == 'High' ? 'selected' : ''; ?>>High</option>
-                            <option <?= $priority == 'Medium' ? 'selected' : ''; ?>>Medium</option>
-                            <option <?= $priority == 'Low' ? 'selected' : ''; ?>>Low</option>
+                            <option value="All Priorities" <?= $priority == 'All Priorities' ? 'selected' : ''; ?>>Semua Prioritas</option>
+                            <option value="High" <?= $priority == 'High' ? 'selected' : ''; ?>>Tinggi</option>
+                            <option value="Medium" <?= $priority == 'Medium' ? 'selected' : ''; ?>>Sedang</option>
+                            <option value="Low" <?= $priority == 'Low' ? 'selected' : ''; ?>>Rendah</option>
                         </select>
 
                         <select name="status" class="form-select filter-select" onchange="document.getElementById('filterForm').submit()">
-                            <option <?= $status == 'All Status' ? 'selected' : ''; ?>>All Status</option>
-                            <option <?= $status == 'Pending' ? 'selected' : ''; ?>>Pending</option>
-                            <option <?= $status == 'Completed' ? 'selected' : ''; ?>>Completed</option>
+                            <option value="All Status" <?= $status == 'All Status' ? 'selected' : ''; ?>>Semua Status</option>
+                            <option value="Pending" <?= $status == 'Pending' ? 'selected' : ''; ?>>Tertunda</option>
+                            <option value="Completed" <?= $status == 'Completed' ? 'selected' : ''; ?>>Selesai</option>
                         </select>
                     </div>
                 </div>
@@ -171,7 +205,7 @@ $result = mysqli_query($koneksi, $query_sql);
             <div class="mt-4">
                 <?php if (mysqli_num_rows($result) == 0): ?>
                     <div class="text-center py-5" style="border: 1px solid #f0f0f0; border-radius: 16px; background-color: #fafafa; margin-top: 50px;">
-                        <p class="text-muted m-0" style="font-size: 14px;">No tasks found</p>
+                        <p class="text-muted m-0" style="font-size: 14px;">Tidak ada tugas ditemukan</p>
                     </div>
                 <?php else: ?>
                     <?php while($task = mysqli_fetch_assoc($result)): ?>
@@ -182,7 +216,7 @@ $result = mysqli_query($koneksi, $query_sql);
                                 <div class="d-flex gap-3 align-items-center flex-wrap">
                                     <span class="badge bg-light text-dark border" style="font-size: 11px; padding: 5px 8px;"><?= $task['category']; ?></span>
                                     <span class="badge badge-priority bg-<?= strtolower($task['priority']); ?>"><?= $task['priority']; ?></span>
-                                    <span class="text-muted" style="font-size: 11px;"><i class="bi bi-clock me-1"></i> Deadline: <?= date('d M Y, H:i', strtotime($task['deadline'])); ?></span>
+                                    <span class="text-muted" style="font-size: 11px;"><i class="bi bi-clock me-1"></i> Batas Waktu: <?= date('d M Y, H:i', strtotime($task['deadline'])); ?></span>
                                     
                                     <?php if($task['status'] == 'Pending'): ?>
                                         <?php if(isset($task['remind_me']) && $task['remind_me'] != "Don't remind"): ?>
@@ -247,106 +281,106 @@ $result = mysqli_query($koneksi, $query_sql);
 
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasTask" style="width: 400px; border-left: none;">
         <div class="offcanvas-header p-4 pb-2 d-flex justify-content-between align-items-center">
-            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Create New Task</h5>
+            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Buat Tugas Baru</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body p-4 pt-2">
             <form action="proses-task.php?action=create" method="POST">
                 <div class="mb-3">
-                    <label class="form-label">Title</label>
-                    <input type="text" name="title" class="form-control" placeholder="Task title" required autocomplete="off">
+                    <label class="form-label">Judul</label>
+                    <input type="text" name="title" class="form-control" placeholder="Judul tugas" required autocomplete="off">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea name="description" class="form-control" rows="3" placeholder="Task description"></textarea>
+                    <label class="form-label">Deskripsi</label>
+                    <textarea name="description" class="form-control" rows="3" placeholder="Deskripsi tugas"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Category</label>
+                    <label class="form-label">Kategori</label>
                     <select name="category" class="form-select" required>
-                        <option value="" disabled selected hidden>Select category</option>
-                        <option value="Academic">Academic</option>
-                        <option value="Design">Design</option>
-                        <option value="Study">Study</option>
-                        <option value="Meeting">Meeting</option>
+                        <option value="" disabled selected hidden>Pilih kategori</option>
+                        <option value="Academic">Akademik</option>
+                        <option value="Design">Desain</option>
+                        <option value="Study">Belajar</option>
+                        <option value="Meeting">Rapat</option>
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label d-block">Priority</label>
+                    <label class="form-label d-block">Prioritas</label>
                     <div class="btn-group priority-group w-100" role="group">
                         <input type="radio" class="btn-check" name="priority" id="prioLow" value="Low">
-                        <label class="btn btn-outline-light flex-fill" for="prioLow">Low</label>
+                        <label class="btn btn-outline-light flex-fill" for="prioLow">Rendah</label>
                         <input type="radio" class="btn-check" name="priority" id="prioMed" value="Medium" checked>
-                        <label class="btn btn-outline-light flex-fill" for="prioMed">Medium</label>
+                        <label class="btn btn-outline-light flex-fill" for="prioMed">Sedang</label>
                         <input type="radio" class="btn-check" name="priority" id="prioHigh" value="High">
-                        <label class="btn btn-outline-light flex-fill" for="prioHigh">High</label>
+                        <label class="btn btn-outline-light flex-fill" for="prioHigh">Tinggi</label>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Deadline</label>
+                    <label class="form-label">Batas Waktu</label>
                     <input type="datetime-local" name="deadline" class="form-control" required>
                 </div>
                 <div class="mb-4">
-                    <label class="form-label">Remind me</label>
+                    <label class="form-label">Ingatkan saya</label>
                     <select name="remind_me" class="form-select">
-                        <option value="1 day before">1 day before</option>
-                        <option value="1 hour before">1 hour before</option>
-                        <option value="Don't remind">Don't remind</option>
+                        <option value="1 day before">1 hari sebelum</option>
+                        <option value="1 hour before">1 jam sebelum</option>
+                        <option value="Don't remind">Jangan ingatkan</option>
                     </select>
                 </div>
-                <button type="submit" name="save_task" class="btn w-100 py-2 fw-medium" style="background-color: #4fa3a5; color: white; border-radius: 10px;">Create Task</button>
+                <button type="submit" name="save_task" class="btn w-100 py-2 fw-medium" style="background-color: #4fa3a5; color: white; border-radius: 10px;">Buat Tugas</button>
             </form>
         </div>
     </div>
 
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasEditTask" style="width: 400px; border-left: none;">
         <div class="offcanvas-header p-4 pb-2 d-flex justify-content-between align-items-center">
-            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Edit Task Data</h5>
+            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Edit Data Tugas</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body p-4 pt-2">
             <form action="proses-task.php?action=update" method="POST">
                 <input type="hidden" name="id" id="editId">
                 <div class="mb-3">
-                    <label class="form-label">Title</label>
+                    <label class="form-label">Judul</label>
                     <input type="text" name="title" id="editTitle" class="form-control" required autocomplete="off">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description</label>
+                    <label class="form-label">Deskripsi</label>
                     <textarea name="description" id="editDescription" class="form-control" rows="3"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Category</label>
+                    <label class="form-label">Kategori</label>
                     <select name="category" id="editCategory" class="form-select" required>
-                        <option value="Academic">Academic</option>
-                        <option value="Design">Design</option>
-                        <option value="Study">Study</option>
-                        <option value="Meeting">Meeting</option>
+                        <option value="Academic">Akademik</option>
+                        <option value="Design">Desain</option>
+                        <option value="Study">Belajar</option>
+                        <option value="Meeting">Rapat</option>
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label d-block">Priority</label>
+                    <label class="form-label d-block">Prioritas</label>
                     <div class="btn-group priority-group w-100" role="group">
                         <input type="radio" class="btn-check" name="priority" id="editPrioLow" value="Low">
-                        <label class="btn btn-outline-light flex-fill" for="editPrioLow">Low</label>
+                        <label class="btn btn-outline-light flex-fill" for="editPrioLow">Rendah</label>
                         <input type="radio" class="btn-check" name="priority" id="editPrioMed" value="Medium">
-                        <label class="btn btn-outline-light flex-fill" for="editPrioMed">Medium</label>
+                        <label class="btn btn-outline-light flex-fill" for="editPrioMed">Sedang</label>
                         <input type="radio" class="btn-check" name="priority" id="editPrioHigh" value="High">
-                        <label class="btn btn-outline-light flex-fill" for="editPrioHigh">High</label>
+                        <label class="btn btn-outline-light flex-fill" for="editPrioHigh">Tinggi</label>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Deadline</label>
+                    <label class="form-label">Batas Waktu</label>
                     <input type="datetime-local" name="deadline" id="editDeadline" class="form-control" required>
                 </div>
                 <div class="mb-4">
-                    <label class="form-label">Remind me</label>
+                    <label class="form-label">Ingatkan saya</label>
                     <select name="remind_me" id="editRemind" class="form-select">
-                        <option value="1 day before">1 day before</option>
-                        <option value="1 hour before">1 hour before</option>
-                        <option value="Don't remind">Don't remind</option>
+                        <option value="1 day before">1 hari sebelum</option>
+                        <option value="1 hour before">1 jam sebelum</option>
+                        <option value="Don't remind">Jangan ingatkan</option>
                     </select>
                 </div>
-                <button type="submit" name="update_task" class="btn w-100 py-2 fw-medium" style="background-color: #4fa3a5; color: white; border-radius: 10px;">Save Changes</button>
+                <button type="submit" name="update_task" class="btn w-100 py-2 fw-medium" style="background-color: #4fa3a5; color: white; border-radius: 10px;">Simpan Perubahan</button>
             </form>
         </div>
     </div>
@@ -355,10 +389,10 @@ $result = mysqli_query($koneksi, $query_sql);
         <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
             <div class="modal-content p-4 text-center">
                 <div class="reminder-icon-box"><i class="bi bi-bell-fill bell-active-ring"></i></div>
-                <h5 class="fw-bold text-dark mb-1" id="notifType">Remind Me Active</h5>
+                <h5 class="fw-bold text-dark mb-1" id="notifType">Pengingat Aktif</h5>
                 <p class="text-muted small mb-4">Tugas <strong class="text-dark" id="notifTitle">"Tugas"</strong> memiliki batas tenggat waktu pengerjaan pada:</p>
                 <div class="p-3 mb-4 rounded-3 fw-bold" style="background-color: rgba(79, 163, 165, 0.08); color: #4fa3a5; font-size: 14px; border: 1px dashed rgba(79, 163, 165, 0.3);">
-                    <i class="bi bi-calendar-check me-2"></i><span id="notifDeadline">Deadline Date</span>
+                    <i class="bi bi-calendar-check me-2"></i><span id="notifDeadline">Tanggal Batas Waktu</span>
                 </div>
                 <button type="button" class="btn py-2.5 w-100 fw-semibold text-white rounded-3" style="background-color: #4fa3a5; font-size: 14px; border: none;" data-bs-dismiss="modal">Saya Mengerti</button>
             </div>
@@ -380,7 +414,7 @@ $result = mysqli_query($koneksi, $query_sql);
         <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
             <div class="modal-content p-4 text-center">
                 <div class="archive-icon-box"><i class="bi bi-archive-fill pop-bounce-check"></i></div>
-                <h5 class="fw-bold text-dark mb-1" style="font-size: 18px;">Task Completed</h5>
+                <h5 class="fw-bold text-dark mb-1" style="font-size: 18px;">Tugas Selesai</h5>
                 <p class="text-primary small fw-semibold mb-3" style="background-color: #e8f0fe; display: inline-block; padding: 3px 12px; border-radius: 20px;">Status: Verified Selesai</p>
                 <p class="text-muted small mb-4 px-2" style="line-height: 1.5;">Tugas <strong class="text-dark" id="archiveTargetTitle">"Tugas"</strong> ini telah berhasil dikerjakan dengan sukses dan telah masuk ke dalam rekam aktivitas positif kuliahmu.</p>
                 <button type="button" class="btn py-2.5 w-100 fw-semibold text-white rounded-3" style="background-color: #0d6efd; font-size: 14px; border: none;" data-bs-dismiss="modal">Kembali</button>
@@ -414,7 +448,7 @@ $result = mysqli_query($koneksi, $query_sql);
             
             document.getElementById('notifTitle').innerText = '"' + judul + '"';
             document.getElementById('notifDeadline').innerText = batasWaktu;
-            document.getElementById('notifType').innerText = "Reminder: " + opsiPengingat;
+            document.getElementById('notifType').innerText = "Pengingat: " + opsiPengingat;
             
             const objekModal = new bootstrap.Modal(document.getElementById('modalReminderAlert'));
             objekModal.show();

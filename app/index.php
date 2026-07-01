@@ -12,7 +12,6 @@
         <div class="card shadow p-4 mx-auto" style="max-width: 500px;">
             <h1 class="text-success">🎉 Berhasil!</h1>
             <p class="text-muted">Apache dan PHP di Docker sudah berjalan 100%.</p>
-            <a href="koneksi.php" class="btn btn-primary">Tes Koneksi Database</a>
         </div>
     </div>
 </body>

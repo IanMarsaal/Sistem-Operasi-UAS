@@ -7,17 +7,15 @@ if (isset($_POST['login'])) {
     $email    = mysqli_real_escape_string($koneksi, $_POST['email']);
     $password = $_POST['password'];
 
-    // Cari user berdasarkan email
+    // Cari user berdasarkan emai
     $query = mysqli_query($koneksi, "SELECT * FROM users WHERE email='$email'");
     
-    // Jika user ditemukan
+    // validasi user
     if (mysqli_num_rows($query) === 1) {
         $data_user = mysqli_fetch_assoc($query);
-
-        // Verifikasi password cocok atau tidak dengan yang di-hash
         if (password_verify($password, $data_user['password'])) {
             
-            // Buat session untuk tanda masuk
+            //session untuk tanda masuk
             $_SESSION['is_login']  = true;
             $_SESSION['user_id']   = $data_user['id'];
             $_SESSION['fullname']  = $data_user['fullname'];

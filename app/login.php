@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tugasku - Login</title>
-    <!-- Bootstrap 5 CDN -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -82,7 +82,6 @@
             text-decoration: underline;
         }
 
-        /* MODAL FORGET PASSWORD INDUSTRIAL INTERACTIVE STYLE */
         .modal-modern .modal-content {
             border-radius: 24px;
             border: none;
@@ -106,17 +105,13 @@
 <body class="d-flex align-items-center justify-content-center">
 
     <div class="auth-container">
-        
-        <!-- KOTAK PEMBUNGKUS BARU -->
+
         <div class="auth-card">
-            
-            <!-- Header Judul di dalam Kotak -->
             <div class="text-center mb-4">
                 <h1 class="fw-bold text-dark mb-1" style="font-size: 32px; letter-spacing: -0.5px;">Tugasku</h1>
                 <p class="text-muted" style="font-size: 13.5px; line-height: 1.4;">Management Tugas Anda Secara Profesional Dengan Tugasku!</p>
             </div>
 
-            <!-- Notifikasi Error/Gagal Login jika ada -->
             <?php if(isset($_GET['pesan'])): ?>
                 <?php if($_GET['pesan'] == 'gagal'): ?>
                     <div class="alert alert-danger text-center py-2" style="border-radius: 10px; font-size: 14px;">
@@ -130,7 +125,6 @@
                     <div class="alert alert-warning text-center py-2" style="border-radius: 10px; font-size: 14px;">
                         Harap login terlebih dahulu!
                     </div>
-                <!-- Notifikasi Tambahan untuk Fitur Lupa Password -->
                 <?php elseif($_GET['pesan'] == 'reset_sukses'): ?>
                     <div class="alert alert-success text-center py-2" style="border-radius: 10px; font-size: 14px;">
                         Password berhasil diubah! Silakan login.
@@ -142,7 +136,6 @@
                 <?php endif; ?>
             <?php endif; ?>
 
-            <!-- Form Login -->
             <form action="proses-login.php" method="POST">
                 
                 <!-- Input Email -->
@@ -160,15 +153,12 @@
                     </div>
                 </div>
 
-                <!-- Lupa Password Memicu Modal Interaktif -->
                 <div class="text-end mb-4">
                     <a href="#" class="text-brand" style="font-size: 13px; font-weight: 500;" data-bs-toggle="modal" data-bs-target="#modalForgetPassword">Lupa Password?</a>
                 </div>
 
-                <!-- Tombol Submit -->
-                <button type="submit" name="login" class="btn btn-brand w-100 mb-4">Login</button>
-
-                <!-- Link ke Register -->
+            
+                <button type="submit" name="login" class="btn btn-brand w-100 mb-4">Masuk</button>
                 <div class="text-center">
                     <p class="text-muted" style="font-size: 13.5px; margin: 0;">Belum punya akun? <a href="register.php" class="text-brand fw-medium">Daftar</a></p>
                 </div>
@@ -179,7 +169,6 @@
 
     </div>
 
-    <!-- WIDGET INTERAKTIF: POP-UP MODAL FORGET PASSWORD SKALA INDUSTRI -->
     <div class="modal fade modal-modern" id="modalForgetPassword" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
             <div class="modal-content p-4">
@@ -191,7 +180,6 @@
                     <p class="text-muted small mb-4">Masukkan email akun Anda untuk mengubah kata sandi lama secara langsung.</p>
                 </div>
                 
-                <!-- FIX DISINI: Diarahkan langsung ke file proses-lupa-password.php -->
                 <form action="proses-lupa-password.php" method="POST">
                     <div class="mb-3">
                         <label class="form-label">Email Terdaftar</label>
@@ -217,7 +205,7 @@
         </div>
     </div>
 
-    <!-- JavaScript Fungsionalitas Kunci -->
+    <!-- JavaScript Fungsionalitas -->
     <script>
         function togglePasswordVisibility() {
             const passwordInput = document.getElementById('password');

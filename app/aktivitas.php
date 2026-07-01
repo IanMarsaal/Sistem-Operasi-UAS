@@ -2,7 +2,6 @@
 session_start();
 include 'koneksi.php';
 
-// Proteksi halaman
 if (!isset($_SESSION['is_login']) || $_SESSION['is_login'] !== true) {
     header("Location: login.php?pesan=belum_login");
     exit();
@@ -10,7 +9,6 @@ if (!isset($_SESSION['is_login']) || $_SESSION['is_login'] !== true) {
 
 $user_id = $_SESSION['user_id'];
 
-// Ambil riwayat log aktivitas, urutkan dari yang paling baru/hangat dilakukan
 $query_log = mysqli_query($koneksi, "SELECT * FROM activity_logs WHERE user_id = '$user_id' ORDER BY id DESC");
 ?>
 
@@ -38,18 +36,12 @@ $query_log = mysqli_query($koneksi, "SELECT * FROM activity_logs WHERE user_id =
         /* Content area */
         .main-content { margin-left: 260px; padding: 40px; }
         .dashboard-panel { background-color: #ffffff; border: 1px solid #f0f0f0; border-radius: 20px; padding: 40px; min-height: 85vh; }
-        
-        /* MODERN INTERACTIVE TIMELINE DESIGN */
+    
         .timeline-wrapper { position: relative; padding-left: 34px; margin-top: 20px; }
-        /* Garis Vertikal Utama Timeline */
         .timeline-wrapper::before { content: ''; position: absolute; left: 15px; top: 8px; width: 2px; height: 95%; background-color: #f1f3f5; }
-        
         .timeline-node { position: relative; margin-bottom: 32px; transition: all 0.2s ease; }
         
-        /* Glowing Accent Icon Circle Badges */
         .node-icon-box { position: absolute; left: -34px; top: 2px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; background-color: #ffffff; border: 2px solid #dcdcdc; box-shadow: 0 3px 10px rgba(0,0,0,0.02); z-index: 5; }
-        
-        /* Pewarnaan Kategori Log */
         .node-primary { border-color: #0d6efd; color: #0d6efd; background-color: rgba(13,110,253,0.06); }
         .node-secondary { border-color: #6c757d; color: #6c757d; background-color: rgba(108,117,125,0.06); }
         .node-success { border-color: #28a745; color: #28a745; background-color: rgba(40,167,69,0.06); }
@@ -57,7 +49,6 @@ $query_log = mysqli_query($koneksi, "SELECT * FROM activity_logs WHERE user_id =
         .node-danger { border-color: #dc3545; color: #dc3545; background-color: rgba(220,53,69,0.06); }
         .node-info { border-color: #4fa3a5; color: #4fa3a5; background-color: rgba(79,163,165,0.06); }
         
-        /* Log Content Bubble Text Card */
         .node-content-card { background: #ffffff; border: 1px solid #f3f4f6; border-radius: 14px; padding: 16px 20px; transition: all 0.2s ease-in-out; }
         .node-content-card:hover { border-color: #e2e8f0; background-color: #fafafa; transform: translateX(3px); }
         
@@ -68,27 +59,27 @@ $query_log = mysqli_query($koneksi, "SELECT * FROM activity_logs WHERE user_id =
 </head>
 <body>
 
-    <div class="sidebar">
+   <div class="sidebar">
         <div>
             <div class="sidebar-brand">Tugasku</div>
             <nav class="nav flex-column">
-                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Home</a>
-                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tasks</a>
-                <a class="nav-link" href="jadwal.php"><i class="bi bi-calendar3"></i> Schedule</a>
-                <a class="nav-link active" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Activity</a>
-                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profile</a>
+                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Beranda</a>
+                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tugas</a>
+                <a class="nav-link " href="jadwal.php"><i class="bi bi-calendar3"></i> Jadwal</a>
+                <a class="nav-link active" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Aktivitas</a>
+                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profil</a>
             </nav>
         </div>
-        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
+        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Keluar</a>
     </div>
 
     <div class="main-content">
         <div class="dashboard-panel">
-            <h2 class="fw-bold text-dark mb-4" style="font-size: 26px; letter-spacing: -0.5px;">Activity Log</h2>
+            <h2 class="fw-bold text-dark mb-4" style="font-size: 26px; letter-spacing: -0.5px;">Aktivitas</h2>
             
             <?php if (mysqli_num_rows($query_log) == 0): ?>
                 <div class="text-center py-5" style="border: 1px solid #f0f0f0; border-radius: 16px; background-color: #fafafa; margin-top: 50px;">
-                    <p class="text-muted m-0" style="font-size: 14px;">No activities yet</p>
+                    <p class="text-muted m-0" style="font-size: 14px;">Tidak Ada Aktivitas</p>
                 </div>
             <?php else: ?>
                 <div class="timeline-wrapper">

@@ -76,20 +76,20 @@ while ($row = mysqli_fetch_assoc($query)) {
         <div>
             <div class="sidebar-brand">Tugasku</div>
             <nav class="nav flex-column">
-                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Home</a>
-                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tasks</a>
-                <a class="nav-link active" href="jadwal.php"><i class="bi bi-calendar3"></i> Schedule</a>
-                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Activity</a>
-                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profile</a>
+                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Beranda</a>
+                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tugas</a>
+                <a class="nav-link active" href="jadwal.php"><i class="bi bi-calendar3"></i> Jadwal</a>
+                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Aktivitas</a>
+                <a class="nav-link" href="profil.php"><i class="bi bi-person"></i> Profil</a>
             </nav>
         </div>
-        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
+        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Keluar</a>
     </div>
 
     <!-- MAIN CONTENT PANEL -->
     <div class="main-content">
         <div class="dashboard-panel">
-            <h2 class="fw-bold text-dark mb-5" style="font-size: 26px; letter-spacing: -0.5px;">Schedule</h2>
+            <h2 class="fw-bold text-dark mb-5" style="font-size: 26px; letter-spacing: -0.5px;">Jadwal Mata Kuliah</h2>
             
             <?php 
             $hari_indonesia = ['Monday' => 'Monday', 'Tuesday' => 'Tuesday', 'Wednesday' => 'Wednesday', 'Thursday' => 'Thursday', 'Friday' => 'Friday'];
@@ -99,7 +99,7 @@ while ($row = mysqli_fetch_assoc($query)) {
                     <h4 class="day-title"><?= $display_day; ?></h4>
                     
                     <?php if (empty($schedules_by_day[$eng_day])): ?>
-                        <div class="empty-day-box">No classes scheduled</div>
+                        <div class="empty-day-box">Kelas Kosong</div>
                     <?php else: ?>
                         <div class="row g-3">
                             <?php foreach ($schedules_by_day[$eng_day] as $class): ?>
@@ -153,39 +153,40 @@ while ($row = mysqli_fetch_assoc($query)) {
     <!-- DRAWER 1: ADD NEW COURSE -->
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasAddCourse" style="width: 400px; border-left: none;">
         <div class="offcanvas-header p-4 pb-2 d-flex justify-content-between align-items-center">
-            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Add New Course</h5>
+            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Tambahkan Jadwal Baru</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body p-4 pt-2">
             <form action="proses-jadwal.php?action=create" method="POST">
                 <div class="mb-3">
-                    <label class="form-label">Course Name</label>
+                    <label class="form-label">Nama Mata Kuliah</label>
                     <input type="text" name="course_name" class="form-control" placeholder="e.g., Database Systems" required autocomplete="off">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Day</label>
+                    <label class="form-label">Hari</label>
                     <select name="day" class="form-select" required>
-                        <option value="" disabled selected hidden>Select day</option>
-                        <option value="Monday">Monday</option>
-                        <option value="Tuesday">Tuesday</option>
-                        <option value="Wednesday">Wednesday</option>
-                        <option value="Thursday">Thursday</option>
-                        <option value="Friday">Friday</option>
+                        <option value="" disabled selected hidden>Pilih Hari</option>
+                        <option value="Monday">Senin</option>
+                        <option value="Tuesday">Selasa</option>
+                        <option value="Wednesday">Rabu</option>
+                        <option value="Thursday">Kamis</option>
+                        <option value="Friday">Jumat</option>
+                        <option value="Friday">Sabtu</option>
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Time</label>
+                    <label class="form-label">Waktu</label>
                     <input type="text" name="time" class="form-control" placeholder="e.g., 08:00 - 10:00" required autocomplete="off">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Lecturer</label>
+                    <label class="form-label">Dosenr</label>
                     <input type="text" name="lecturer" class="form-control" placeholder="e.g., Dr. Siti Aminah" required autocomplete="off">
                 </div>
                 <div class="mb-4">
-                    <label class="form-label">Room</label>
+                    <label class="form-label">Kelas</label>
                     <input type="text" name="room" class="form-control" placeholder="e.g., Lab 301" required autocomplete="off">
                 </div>
-                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">Add Course</button>
+                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">Tambahkan Jadwal</button>
             </form>
         </div>
     </div>
@@ -193,39 +194,41 @@ while ($row = mysqli_fetch_assoc($query)) {
     <!-- DRAWER 2: EDIT COURSE -->
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasEditCourse" style="width: 400px; border-left: none;">
         <div class="offcanvas-header p-4 pb-2 d-flex justify-content-between align-items-center">
-            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Edit Course</h5>
+            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Edit Jadwal</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body p-4 pt-2">
             <form action="proses-jadwal.php?action=update" method="POST">
                 <input type="hidden" name="id" id="editCourseId">
                 <div class="mb-3">
-                    <label class="form-label">Course Name</label>
-                    <input type="text" name="course_name" id="editCourseName" class="form-control" required autocomplete="off">
+                    <label class="form-label">Nama Mata Kuliah</label>
+                    <input type="text" name="course_name" class="form-control" placeholder="e.g., Database Systems" required autocomplete="off">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Day</label>
-                    <select name="day" id="editCourseDay" class="form-select" required>
-                        <option value="Monday">Monday</option>
-                        <option value="Tuesday">Tuesday</option>
-                        <option value="Wednesday">Wednesday</option>
-                        <option value="Thursday">Thursday</option>
-                        <option value="Friday">Friday</option>
+                    <label class="form-label">Hari</label>
+                    <select name="day" class="form-select" required>
+                        <option value="" disabled selected hidden>Pilih Hari</option>
+                        <option value="Monday">Senin</option>
+                        <option value="Tuesday">Selasa</option>
+                        <option value="Wednesday">Rabu</option>
+                        <option value="Thursday">Kamis</option>
+                        <option value="Friday">Jumat</option>
+                        <option value="Friday">Sabtu</option>
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Time</label>
-                    <input type="text" name="time" id="editCourseTime" class="form-control" required autocomplete="off">
+                    <label class="form-label">Waktu</label>
+                    <input type="text" name="time" class="form-control" placeholder="e.g., 08:00 - 10:00" required autocomplete="off">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Lecturer</label>
-                    <input type="text" name="lecturer" id="editCourseLecturer" class="form-control" required autocomplete="off">
+                    <label class="form-label">Dosenr</label>
+                    <input type="text" name="lecturer" class="form-control" placeholder="e.g., Dr. Siti Aminah" required autocomplete="off">
                 </div>
                 <div class="mb-4">
-                    <label class="form-label">Room</label>
-                    <input type="text" name="room" id="editCourseRoom" class="form-control" required autocomplete="off">
+                    <label class="form-label">Kelas</label>
+                    <input type="text" name="room" class="form-control" placeholder="e.g., Lab 301" required autocomplete="off">
                 </div>
-                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">Update Course</button>
+                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">Tambahkan Jadwal</button>
             </form>
         </div>
     </div>
@@ -236,7 +239,7 @@ while ($row = mysqli_fetch_assoc($query)) {
             <div class="modal-content p-4 text-center">
                 <div class="center-icon-box bg-box-info"><i class="bi bi-alarm-fill bell-ring"></i></div>
                 <h5 class="fw-bold text-dark mb-1" style="font-size: 18px;">Jadwal Kuliah Aktif</h5>
-                <p class="text-muted small mb-4">Pengingat pintar disetel aktif untuk mata kuliah ini:</p>
+                <p class="text-muted small mb-4">Pengingat aktif untuk mata kuliah ini:</p>
                 <div class="p-3 text-start rounded-3 mb-4" style="background-color: #f8fafc; border: 1px solid #f0f0f0; font-size: 13px;">
                     <div class="mb-2"><strong>Mata Kuliah:</strong> <span id="alertName" style="color:#4fa3a5;" class="fw-bold">-</span></div>
                     <div class="mb-2"><strong>Waktu:</strong> <span id="alertTime">-</span> (<span id="alertDay">-</span>)</div>
@@ -254,7 +257,7 @@ while ($row = mysqli_fetch_assoc($query)) {
             <div class="modal-content p-4 text-center">
                 <div class="center-icon-box bg-box-success"><i class="bi bi-check-circle-fill pop-bounce"></i></div>
                 <h5 class="fw-bold text-dark mb-2" id="successTitle" style="font-size: 18px;">Berhasil</h5>
-                <p class="text-muted small mb-4" id="successDesc">Aksi jadwal kuliah berhasil diubah.</p>
+                <p class="text-muted small mb-4" id="successDesc"> Jadwal kuliah berhasil diubah.</p>
                 <button type="button" class="btn py-2.5 w-100 fw-semibold text-white rounded-3" style="background-color: #28a745; font-size: 14px; border: none;" data-bs-dismiss="modal">Selesai</button>
             </div>
         </div>

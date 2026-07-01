@@ -2,7 +2,7 @@
 include 'koneksi.php';
 
 if (isset($_POST['register'])) {
-    // Ambil data dari form dan bersihkan (anti SQL Injection kasar)
+    // Ambil data dari form dan bersihkan
     $fullname = mysqli_real_escape_string($koneksi, $_POST['fullname']);
     $nim      = mysqli_real_escape_string($koneksi, $_POST['nim']);
     $email    = mysqli_real_escape_string($koneksi, $_POST['email']);

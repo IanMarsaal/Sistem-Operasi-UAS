@@ -24,7 +24,7 @@ if ($action == 'create' && $_SERVER['REQUEST_METHOD'] == 'POST') {
             VALUES ('$user_id', '$title', '$description', '$category', '$priority', '$deadline', '$remind_me')";
     
     if (mysqli_query($koneksi, $sql)) {
-        // Catat log dulu, baru lakukan redirect
+        // Catat log dulu
         catat_aktivitas($koneksi, $user_id, 'Tambah Tugas', "Membuat tugas baru: $title", 'bi-check2-square', 'success');
         header("Location: tasks.php?pesan=tambah_sukses");
         exit();

@@ -45,7 +45,7 @@ if ($action == 'update_profile' && $_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
-    // UPDATE menggunakan nama kolom database asli milikmu: prodi & fakultas
+    // UPDATE 
     $sql = "UPDATE users SET 
             fullname = '$fullname', 
             email = '$email', 

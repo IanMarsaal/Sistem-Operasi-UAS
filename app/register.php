@@ -107,13 +107,13 @@
                 
                 <!-- Full Name -->
                 <div class="mb-3">
-                    <label for="fullname" class="form-label">Full Name</label>
+                    <label for="fullname" class="form-label">Nama Mahasiswa</label>
                     <input type="text" name="fullname" id="fullname" class="form-control" placeholder="Masukan Username Anda" required autocomplete="off">
                 </div>
 
                 <!-- Student ID (NIM) -->
                 <div class="mb-3">
-                    <label for="nim" class="form-label">Student ID (NIM)</label>
+                    <label for="nim" class="form-label">Mahasiswa (NIM)</label>
                     <input type="text" name="nim" id="nim" class="form-control" placeholder="Masukan NIM Anda" required autocomplete="off">
                 </div>
 
@@ -146,7 +146,7 @@
 
                 <!-- DROPDOWN PRODI KOSONG (DIISI OTOMATIS OLEH JAVASCRIPT) -->
                 <div class="mb-4">
-                    <label for="prodi" class="form-label">Study Program (Prodi)</label>
+                    <label for="prodi" class="form-label">Program Studi</label>
                     <select name="prodi" id="prodi" class="form-select" required>
                         <option value="" disabled selected hidden>Pilih Program Studi Anda</option>
                     </select>

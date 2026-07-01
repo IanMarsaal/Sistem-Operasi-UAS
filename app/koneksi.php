@@ -10,7 +10,6 @@ if (!$koneksi) {
     die("Koneksi database gagal: " . mysqli_connect_error());
 }
 
-// Fungsi Global Perekam Aktivitas Otomatis
 function catat_aktivitas($koneksi, $user_id, $type, $desc, $icon, $color) {
     $type = mysqli_real_escape_string($koneksi, $type);
     $desc = mysqli_real_escape_string($koneksi, $desc);

@@ -27,9 +27,19 @@ services:
       MYSQL_PASSWORD: tugasku_231
     volumes:
       - db_data:/var/lib/mysql
+
+  # Container 3: phpMyAdmin (BARU)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: pma_tugasku
+    restart: unless-stopped
+    ports:
+      - "8082:80" 
+    environment:
+      PMA_HOST: database # Harus sama dengan nama service database di atas
+      PMA_PORT: 3306 # Menggunakan port internal MySQL, bukan 3307
+    depends_on:
+      - database
       
 volumes:
   db_data:
-
-
-  

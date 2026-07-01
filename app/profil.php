@@ -9,21 +9,19 @@ if (!isset($_SESSION['is_login']) || $_SESSION['is_login'] !== true) {
 
 $user_id = $_SESSION['user_id'];
 
-// Ambil data user ter-update dari database
+
 $query = mysqli_query($koneksi, "SELECT * FROM users WHERE id = '$user_id'");
 $user  = mysqli_fetch_assoc($query);
-
-// Mengambil inisial nama jika user belum mengunggah foto profil
 $fullname_fallback = $user['fullname'] ?? 'User';
 $initials = strtoupper(substr($fullname_fallback, 0, 1));
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tugasku - Profile</title>
+    <title>Tugasku - Profil</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -87,18 +85,18 @@ $initials = strtoupper(substr($fullname_fallback, 0, 1));
 </head>
 <body>
 
-    <div class="sidebar">
+   <div class="sidebar">
         <div>
             <div class="sidebar-brand">Tugasku</div>
             <nav class="nav flex-column">
-                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Home</a>
-                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tasks</a>
-                <a class="nav-link" href="jadwal.php"><i class="bi bi-calendar3"></i> Schedule</a>
-                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Activity</a>
-                <a class="nav-link active" href="profil.php"><i class="bi bi-person"></i> Profile</a>
+                <a class="nav-link" href="dashboard.php"><i class="bi bi-house-door"></i> Beranda</a>
+                <a class="nav-link" href="tasks.php"><i class="bi bi-check2-square"></i> Tugas</a>
+                <a class="nav-link " href="jadwal.php"><i class="bi bi-calendar3"></i> Jadwal</a>
+                <a class="nav-link" href="aktivitas.php"><i class="bi bi-graph-up-arrow"></i> Aktivitas</a>
+                <a class="nav-link active " href="profil.php"><i class="bi bi-person"></i> Profil</a>
             </nav>
-        </div>
-        <a class="btn-logout-sidebar" href="logout.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
+          </div>
+        <a class="btn-logout" href="logout.php"><i class="bi bi-box-arrow-left"></i> Keluar</a>
     </div>
 
     <div class="main-content">
@@ -112,58 +110,58 @@ $initials = strtoupper(substr($fullname_fallback, 0, 1));
                 <?php endif; ?>
             </div>
             
-            <a class="upload-trigger-link" data-bs-toggle="offcanvas" data-bs-target="#offcanvasUploadPhoto">Upload Photo</a>
+            <a class="upload-trigger-link" data-bs-toggle="offcanvas" data-bs-target="#offcanvasUploadPhoto">Tambahkan Foto</a>
             
             <div class="profile-info-container mb-4">
                 <div class="info-field-group">
                     <i class="bi bi-person info-field-icon"></i>
                     <div class="info-label-stack">
-                        <span class="info-stack-caption">Full Name</span>
+                        <span class="info-stack-caption">Nama Mahasiswa</span>
                         <span class="info-stack-value"><?= htmlspecialchars($user['fullname'] ?? '-'); ?></span>
                     </div>
                 </div>
                 <div class="info-field-group">
                     <i class="bi bi-card-text info-field-icon"></i>
                     <div class="info-label-stack">
-                        <span class="info-stack-caption">Student ID (NIM)</span>
+                        <span class="info-stack-caption">Mahasiswa ID (NIM)</span>
                         <span class="info-stack-value"><?= htmlspecialchars($user['username'] ?? $user['nim'] ?? '-'); ?></span>
                     </div>
                 </div>
                 <div class="info-field-group">
                     <i class="bi bi-envelope info-field-icon"></i>
                     <div class="info-label-stack">
-                        <span class="info-stack-caption">Email Address</span>
+                        <span class="info-stack-caption">Email</span>
                         <span class="info-stack-value"><?= htmlspecialchars($user['email'] ?? '-'); ?></span>
                     </div>
                 </div>
                 <div class="info-field-group">
                     <i class="bi bi-book info-field-icon"></i>
                     <div class="info-label-stack">
-                        <span class="info-stack-caption">Study Program</span>
+                        <span class="info-stack-caption">Program Studi</span>
                         <span class="info-stack-value"><?= (!empty($user['prodi']) && $user['prodi'] != '-') ? htmlspecialchars($user['prodi']) : '-'; ?></span>
                     </div>
                 </div>
                 <div class="info-field-group">
                     <i class="bi bi-building info-field-icon"></i>
                     <div class="info-label-stack">
-                        <span class="info-stack-caption">Faculty</span>
+                        <span class="info-stack-caption">Fakultas</span>
                         <span class="info-stack-value"><?= (!empty($user['fakultas']) && $user['fakultas'] != '-') ? htmlspecialchars($user['fakultas']) : '-'; ?></span>
                     </div>
                 </div>
             </div>
 
             <div class="action-row-btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNotificationSettings">
-                <div class="action-row-left-stack"><i class="bi bi-bell text-secondary fs-5"></i>Notification Settings</div>
+                <div class="action-row-left-stack"><i class="bi bi-bell text-secondary fs-5"></i>Pengaturan Notifikasi</div>
                 <i class="bi bi-chevron-right"></i>
             </div>
             
             <div class="action-row-btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPrivacySecurity">
-                <div class="action-row-left-stack"><i class="bi bi-shield-lock text-secondary fs-5"></i>Privacy & Security</div>
+                <div class="action-row-left-stack"><i class="bi bi-shield-lock text-secondary fs-5"></i>Privasi & Keamanan</div>
                 <i class="bi bi-chevron-right"></i>
             </div>
             
             <a href="logout.php" class="action-row-btn mt-4 border-danger bg-light-danger" style="background-color: #fff5f5;">
-                <div class="action-row-left-stack text-danger"><i class="bi bi-box-arrow-left text-danger fs-5"></i>Logout Accounts</div>
+                <div class="action-row-left-stack text-danger"><i class="bi bi-box-arrow-left text-danger fs-5"></i>Keluar Dari Akun</div>
                 <i class="bi bi-chevron-right text-danger"></i>
             </a>
 
@@ -172,7 +170,7 @@ $initials = strtoupper(substr($fullname_fallback, 0, 1));
 
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasUploadPhoto" style="width: 400px; border-left: none;">
         <div class="offcanvas-header p-4 pb-2 d-flex justify-content-between align-items-center">
-            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Update Profile Photo</h5>
+            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Ubah Foto Profil</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body p-4 pt-2">
@@ -185,95 +183,94 @@ $initials = strtoupper(substr($fullname_fallback, 0, 1));
                 <p class="text-muted small mb-4">Pilih file gambar baru untuk memperbarui avatar akun pengerjaan tugas kuliahmu.</p>
 
                 <div class="mb-4">
-                    <label class="form-label">Upload Profile Photo</label>
+                    <label class="form-label">Unggah Foto Profil</label>
                     <input type="file" name="avatar" class="form-control" accept="image/png, image/jpeg, image/jpg" required>
                     <span class="text-muted" style="font-size: 11px; display: block; margin-top: 4px;">Format berkas yang didukung: PNG, JPG, JPEG (Max. 2MB)</span>
                 </div>
-                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">✓ Upload Photo</button>
+                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">✓ Unggah Foto</button>
             </form>
         </div>
     </div>
 
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNotificationSettings" style="width: 400px; border-left: none;">
         <div class="offcanvas-header p-4 pb-2 d-flex justify-content-between align-items-center">
-            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Notification Settings</h5>
+            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Pengaturan Notifikasi</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body p-4 pt-2">
             <form action="proses-profil.php?action=update_notif" method="POST">
                 <div class="mb-3">
-                    <label class="form-label">Popup Title</label>
-                    <input type="text" name="notif_title" class="form-control" value="<?= htmlspecialchars($user['notif_title'] ?? 'Task Reminder'); ?>" required autocomplete="off">
+                    <label class="form-label">Judul Popup</label>
+                    <input type="text" name="notif_title" class="form-control" value="<?= htmlspecialchars($user['notif_title'] ?? 'Pengingat Tugas'); ?>" required autocomplete="off">
                 </div>
                 <div class="mb-4">
-                    <label class="form-label">Popup encouragement message</label>
-                    <textarea name="notif_message" class="form-control" rows="3" required><?= htmlspecialchars($user['notif_message'] ?? 'Stay focused — one small step now will make this task easier to finish.'); ?></textarea>
+                    <label class="form-label">Pesan Popup</label>
+                    <textarea name="notif_message" class="form-control" rows="3" required><?= htmlspecialchars($user['notif_message'] ?? 'Tetap fokus — satu langkah kecil sekarang akan membuat tugas ini lebih mudah diselesaikan.'); ?></textarea>
                 </div>
                 
                 <div class="form-check form-switch d-flex justify-content-between align-items-center p-0 mb-3">
                     <div>
-                        <label class="form-label mb-0 d-block">Enable Notifications</label>
-                        <span class="text-muted" style="font-size: 11.5px;">Show a popup when you tap the bell icon on a task</span>
+                        <label class="form-label mb-0 d-block">Aktif/Nonaktifkan Notifikasi</label>
+                        <span class="text-muted" style="font-size: 11.5px;">Menampilkan dan Menonaktifkan Popup</span>
                     </div>
                     <input class="form-check-input" type="checkbox" name="enable_notif" value="1" <?= ($user['enable_notif'] ?? 1) == 1 ? 'checked' : ''; ?>>
                 </div>
 
                 <div class="form-check form-switch d-flex justify-content-between align-items-center p-0 mb-3">
                     <div>
-                        <label class="form-label mb-0 d-block">Show Task Description</label>
-                        <span class="text-muted" style="font-size: 11.5px;">Include the task description in the popup</span>
+                        <label class="form-label mb-0 d-block">Tampilan Deskripsi Tugas</label>
+                        <span class="text-muted" style="font-size: 11.5px;">Tampilkan Deskripsi Tugas di Popup</span>
                     </div>
                     <input class="form-check-input" type="checkbox" name="show_desc" value="1" <?= ($user['show_desc'] ?? 1) == 1 ? 'checked' : ''; ?>>
                 </div>
 
                 <div class="form-check form-switch d-flex justify-content-between align-items-center p-0 mb-4">
                     <div>
-                        <label class="form-label mb-0 d-block">Show Deadline</label>
-                        <span class="text-muted" style="font-size: 11.5px;">Include the deadline date and time in the popup</span>
+                        <label class="form-label mb-0 d-block">Tampilan Popup Batas Waktu</label>
+                        <span class="text-muted" style="font-size: 11.5px;">Tampilkan Batas Waktu pada Popup</span>
                     </div>
                     <input class="form-check-input" type="checkbox" name="show_deadline" value="1" <?= ($user['show_deadline'] ?? 1) == 1 ? 'checked' : ''; ?>>
                 </div>
 
-                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">Save Popup Content</button>
+                <button type="submit" class="btn w-100 py-2 fw-medium text-white" style="background-color: #4fa3a5; border-radius: 10px;">Simpan Pengaturan</button>
             </form>
         </div>
     </div>
 
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasPrivacySecurity" style="width: 400px; border-left: none;">
+ <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasPrivacySecurity" style="width: 400px; border-left: none;">
         <div class="offcanvas-header p-4 pb-2 d-flex justify-content-between align-items-center">
-            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Privacy & Security</h5>
+            <h5 class="offcanvas-title fw-bold" style="font-size: 18px;">Privasi & Keamanan</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body p-4 pt-2">
-            <p class="text-muted mb-4" style="font-size: 13px;">General information about how Tugasku handles your profile and task data.</p>
+            <p class="text-muted mb-4" style="font-size: 13px;">Informasi umum tentang bagaimana Tugasku menangani profil dan data tugas Anda.</p>
             
             <div class="privacy-card-segment">
-                <div class="privacy-segment-title"><i class="bi bi-database-check text-primary"></i> Data Collection</div>
-                <p class="privacy-segment-desc">Tugasku collects only the information you provide during registration (name, student ID, email, study program, faculty). No additional personal data is collected without your explicit consent.</p>
+                <div class="privacy-segment-title"><i class="bi bi-database-check text-primary"></i> Pengumpulan Data</div>
+                <p class="privacy-segment-desc">Tugasku hanya mengumpulkan informasi yang Anda berikan saat pendaftaran (nama, NIM, email, program studi, fakultas). Tidak ada data pribadi tambahan yang dikumpulkan tanpa persetujuan eksplisit Anda.</p>
             </div>
             <div class="privacy-card-segment">
-                <div class="privacy-segment-title"><i class="bi bi-hdd-network text-success"></i> Data Storage</div>
-                <p class="privacy-segment-desc">All your data is stored locally on your device. We do not transmit your personal information or task data to external servers unless you explicitly enable cloud sync (future feature).</p>
+                <div class="privacy-segment-title"><i class="bi bi-hdd-network text-success"></i> Penyimpanan Data</div>
+                <p class="privacy-segment-desc">Semua data Anda disimpan secara lokal di perangkat Anda. Kami tidak mengirimkan informasi pribadi atau data tugas Anda ke server eksternal kecuali Anda secara eksplisit mengaktifkan sinkronisasi cloud (fitur mendatang).</p>
             </div>
             <div class="privacy-card-segment">
-                <div class="privacy-segment-title"><i class="bi bi-pie-chart text-warning"></i> Data Usage</div>
-                <p class="privacy-segment-desc">Your information is used solely to personalize your experience within the app — displaying your name, generating statistics, and managing your tasks. Your data is never sold or shared with third parties.</p>
+                <div class="privacy-segment-title"><i class="bi bi-pie-chart text-warning"></i> Penggunaan Data</div>
+                <p class="privacy-segment-desc">Informasi Anda digunakan semata-mata untuk mempersonalisasi pengalaman Anda di dalam aplikasi — menampilkan nama Anda, menghasilkan statistik, dan mengelola tugas-tugas Anda. Data Anda tidak pernah dijual atau dibagikan kepada pihak ketiga.</p>
             </div>
             <div class="privacy-card-segment">
-                <div class="privacy-segment-title"><i class="bi bi-shield-check text-info"></i> Account Security</div>
-                <p class="privacy-segment-desc">Your account is protected by the credentials you set during registration. We recommend using a strong, unique password. Tugasku does not store your password in plain text.</p>
+                <div class="privacy-segment-title"><i class="bi bi-shield-check text-info"></i> Keamanan Akun</div>
+                <p class="privacy-segment-desc">Akun Anda dilindungi oleh kredensial yang Anda atur saat pendaftaran. Kami menyarankan untuk menggunakan kata sandi yang kuat dan unik. Tugasku tidak menyimpan kata sandi Anda dalam bentuk teks biasa (plain text).</p>
             </div>
             <div class="privacy-card-segment">
-                <div class="privacy-segment-title"><i class="bi bi-cookie text-secondary"></i> Cookies & Tracking</div>
-                <p class="privacy-segment-desc">Tugasku does not use cookies or any cross-site tracking technologies. No analytics SDKs are embedded that report your behaviour to external parties.</p>
+                <div class="privacy-segment-title"><i class="bi bi-cookie text-secondary"></i> Cookie & Pelacakan</div>
+                <p class="privacy-segment-desc">Tugasku tidak menggunakan cookie atau teknologi pelacakan lintas situs apa pun. Tidak ada SDK analitik yang disematkan yang melaporkan perilaku Anda ke pihak eksternal.</p>
             </div>
             <div class="privacy-card-segment">
-                <div class="privacy-segment-title"><i class="bi bi-hand-thumbs-up text-dark"></i> Your Rights</div>
-                <p class="privacy-segment-desc">You have the right to access, correct, or delete your personal data at any time. You can edit your profile information in the Edit Profile section, or log out and delete the app to remove all local data.</p>
+                <div class="privacy-segment-title"><i class="bi bi-hand-thumbs-up text-dark"></i> Hak-Hak Anda</div>
+                <p class="privacy-segment-desc">Anda berhak untuk mengakses, memperbaiki, atau menghapus data pribadi Anda kapan saja. Anda dapat mengedit informasi profil Anda di bagian Edit Profil, atau keluar dan menghapus aplikasi untuk menghapus semua data lokal.</p>
             </div>
         </div>
     </div>
-
     <div class="modal fade modal-notification" id="modalProfileSuccessNotification" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
             <div class="modal-content p-4 text-center">
